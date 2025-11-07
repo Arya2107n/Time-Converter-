@@ -1,0 +1,28 @@
+#include <iostream>
+using namespace std;
+
+class TimeConverter {
+public:
+    // Converts seconds to HH:MM:SS format
+    void secondsToHHMMSS(int totalSeconds) {
+        int hours = totalSeconds / 3600;
+        int minutes = (totalSeconds % 3600) / 60;
+        int seconds = totalSeconds % 60;
+        
+        cout << "HH:MM:SS => " << hours << ":" 
+             << (minutes < 10 ? "0" : "") << minutes << ":"
+             << (seconds < 10 ? "0" : "") << seconds << endl;
+    }
+};
+
+int main() {
+    TimeConverter tc;
+    int totalSeconds;
+    
+    cout << "Enter total seconds: ";
+    cin >> totalSeconds;
+    
+    tc.secondsToHHMMSS(totalSeconds);
+    
+    return 0;
+}
